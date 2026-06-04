@@ -5,6 +5,13 @@ This file tracks user-facing changes.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Fixed
+
+#### VM Launcher
+- Booting a VM from a CD or DVD image. The launcher applied qcow2 format to every drive, which prevented raw ISO images from booting. CD drives now use raw format, while writable disks continue to use qcow2.
+
 ## [0.1.0] - 2026-05-27
 
 ### Added

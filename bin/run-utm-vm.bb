@@ -55,7 +55,9 @@
           (recur (inc idx) (if drive (conj drives drive) drives)))))))
 
 (defn build-drive-args [{:keys [index path type interface readonly]}]
-  (let [base-opts (str "file=" path ",format=qcow2,aio=threads"
+  (let [;; CD images are raw ISO files; only writable disks are qcow2.
+        fmt (if (= type "CD") "raw" "qcow2")
+        base-opts (str "file=" path ",format=" fmt ",aio=threads"
                        (when (= type "CD") ",media=cdrom")
                        (when readonly ",readonly=on"))]
     (case interface
